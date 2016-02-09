@@ -40,3 +40,8 @@ Each batch processing use case will have at least one integration test to demons
 1. Export documents to file system
 1. Export documents to an archive file
 1. Transform content during export
+
+# MarkLogic Spring Batch Application 
+1. Sample Application
+1. Gradle ML Spring Batch Plugin
+1. Scheduler
