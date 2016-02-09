@@ -15,11 +15,11 @@ The MarkLogic Batch Admin Application (Batch Admin) is a standalone application 
 
 Each batch processing use case will have at least one integration test to demonstrate capability and should be used as a code example.  The ItemReader, ItemProcessor, and ItemWriter should also have Javadocs included.  
 
-## Ingest from a relational database (Rob)
+## Ingest from a relational database
 1. One to many relationship
 1. Many to Many relationship
 
-## Import from File System (Scott)
+## Import from File System
 1. Load data from CSV (Geonames)
 1. Load data from individual XML documents
 1. Load data from individual JSON documents
