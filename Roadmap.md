@@ -1,17 +1,25 @@
-# MarkLogic Spring Batch Admin Application
-1. Create MarkLogic Job Repository
+# MarkLogic Spring Batch Admin Application (Scott + 1)
+The MarkLogic Batch Admin Application (Batch Admin) is a standalone application that is used to monitor and report on the batch job executions across many jobs.  
+
+1. Create MarkLogic Job Repository 
 1. Create MarkLogic Job Explorer
 1. Create/Reuse Spring Batch Admin User Interface
+  1. View Jobs
+  1. Monitor Job Instances and Job Executions
+  1. Configure Job Alerts
+  1. Start/Stop Jobs
+  1. Create Job
+  1. Configure Steps
 
 # Batch Processing Use Cases
 
-Each batch processing use case will have at least one integration test to demonstrate capability and should be used as a code example.  
+Each batch processing use case will have at least one integration test to demonstrate capability and should be used as a code example.  The ItemReader, ItemProcessor, and ItemWriter should also have Javadocs included.  
 
-## Ingest from a relational database
+## Ingest from a relational database (Rob)
 1. One to many relationship
 1. Many to Many relationship
 
-## Import from File System
+## Import from File System (Scott)
 1. Load data from CSV (Geonames)
 1. Load data from individual XML documents
 1. Load data from individual JSON documents
@@ -23,8 +31,12 @@ Each batch processing use case will have at least one integration test to demons
 1. Load data from line-delimited JSON files
 
 ## Ingest Triples
-1. Turtle (use Apache Jena/Seasme)
+1. Load triple (turtle) data (use Apache Jena/Seasme)
 
-## Transform Multiple Documents (CORB Use Case)
+## Transform 
+1. CORB Use Case
 
 ## Export 
+1. Export documents to file system
+1. Export documents to an archive file
+1. Transform content during export
