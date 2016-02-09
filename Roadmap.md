@@ -1,7 +1,7 @@
 # MarkLogic Spring Batch Admin Application
 The MarkLogic Batch Admin Application (Batch Admin) is a standalone application that is used to monitor and report on the batch job executions across many jobs.  
 
-1. [Create MarkLogic Job Repository](Issue #2) (Scott)
+1. [Create MarkLogic Job Repository](https://github.com/sastafford/marklogic-spring-batch/issues/2) (Scott)
 1. Create MarkLogic Job Explorer (Scott)
 1. Create/Reuse Spring Batch Admin User Interface
   1. View Jobs
