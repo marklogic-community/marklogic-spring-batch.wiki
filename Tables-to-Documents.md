@@ -23,6 +23,7 @@ Characteristics of these use cases:
 1. Testing is extremely important - we want a good story for how to write automated tests against the migration software (experience has shown that regression failures can be particularly frustrating here, as testing and re-testing migrations manually is very tedious and not good for morale).
 1. Writing Java objects to bind rows to is certainly in play here, as the schedule affords plenty of time for crafting Java objects, which can also simplify addressing the business logic required for migrating the data.
 1. It's expected that the generated documents will be added to a variety of collections and have a variety of permissions based on the content of each document - thus, running mlcp once to load all the data from disk is probably not feasible.
+1. It's also expected that a migration can feature millions of documents, and writing these to disk so that mlcp can be used is not always going to be desirable. Ideally, the fastload feature of mlcp can still be used, but without having to write anything to disk and thus without using mlcp. 
 
 ### Where Spring Batch comes in
 
