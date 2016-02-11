@@ -39,10 +39,11 @@ A simple concrete scenario:
 1. A SQL query would be "select * from users left join addresses on users.id=addresses.userId order by users.id"
 1. Running the program would create N documents in ML - one for each user - with all the columns from the addresses table tossed into one or more <address> elements on each user document
 
-Challenges with doing this:
+### Implementation challenges
 
 1. Not all JDBC drivers (Oracle, namely) support the getTableName method on a JDBC ResultSet. This makes it difficult for generic code to determine what table each column is from, which assists with determining how to group columns together into a nested element. 
-1. Labels can be used in a SQL query, as I think all JDBC drivers support getColumnName and getColumnLabel, but calling out every column with a label is tedious in a SQL query (though I can imagine times when that's exactly what a developer wants to do, as she doesn't want to grab all the columns, and thus must call them all out).
+1. Labels can be used in a SQL query, as I think all JDBC drivers support getColumnName and getColumnLabel, but calling out every column with a label is tedious in a SQL query (though I can imagine times when that's exactly what a developer wants to do, as she doesn't want to grab all the columns, and thus must call them all out). 
+1. While the above note about labels stands, I think they may be our best approach, as they can give the user a lot of control over the XML. A label can be captured as e.g. "user/address/city", which translates nicely to an XML structure. 
 1. A normal usage of Spring Batch - and Spring JDBC in general - is to bind columns to a POJO. But in this scenario, we won't have any POJO's. Spring JDBC's ColumnMapRowMapper is a good choice as it shoves everything into a generic Map<String, Object> instead, but we'll most likely need a richer data structure so that we can at least capture the table name and/or column label.
 1. XML marshallers like Jackson and XStream normally work against POJOs as well, but we won't have those here. So we'll need some XML marshaller that can generate sensible XML from what will probably be a Map of Maps of Maps (etc). Tools like Jackson do allow for custom serializers, so we'll probably need one.
 1. Or if XML marshallers aren't up to the job, we can use a tool like Velocity or Freemarker to generate the XML we want. They require a little more work, but they allow for any XML to be generated.
