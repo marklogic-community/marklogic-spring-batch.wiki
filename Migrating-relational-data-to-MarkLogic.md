@@ -1,4 +1,4 @@
-There are two use cases I'd like to provide better support for:
+There are two use cases that I think we could use better support for:
 
 1. Pre-sales/POC efforts where we need to quickly get data from a SQL database into MarkLogic.
 1. Data migrations on consulting efforts, where we will spend a lot more time generating precise XML to load into MarkLogic.
