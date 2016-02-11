@@ -27,7 +27,17 @@ Characteristics of these use cases:
 
 ### Where Spring Batch comes in
 
-Ideally, Spring Batch can support a program that allows a developer to do the following:
+Spring Batch has the following core concepts:
+
+1. Running Spring Batch involves executing a Job.
+1. A Job consists of one or more Steps.
+1. A Step consists of an ItemReader, an ItemWriter, and an optional ItemProcessor.
+1. An Item can be anything - a row from a database, a message from a queue, one or more rows from a flat file. Batch provides lots of nice support for databases and flat files in particular.
+1. A Step can also invoke a "tasklet", which is a way to perform a single operation - such as invoking mlcp
+
+Existing MarkLogic tools can easily be used within this framework. The Java client and XCC can easily be used in a Writer, and Batch's support for "chunking" items together - i.e. where a reader/processor handle N records, and then the writer gets that chunk of N records - maps nicely to the client API's support for a DocumentWriteSet. An as mentioned above, a job could have 2 steps, where the 1st step reads from a database and writes to disk, and the 2nd step could then use mlcp to load everything in. 
+
+For addressing the 2 use cases above, ideally, Spring Batch can support a program that allows a developer to do the following:
 
 1. Specify a SQL connection string
 1. Specify a MarkLogic connection string
