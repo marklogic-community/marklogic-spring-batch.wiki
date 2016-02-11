@@ -1,3 +1,31 @@
+There are two use cases I'd like to provide better support for:
+
+1. Pre-sales/POC efforts where we need to quickly get data from a SQL database into MarkLogic.
+1. Data migrations on consulting efforts, where we will spend a lot more time generating precise XML to load into MarkLogic.
+
+Characteristics of these use cases:
+
+**POCs**
+
+1. The main goal is to show what we can do with the customer's data in MarkLogic.
+1. We also want to show how easily we can ETL data from a SQL database into MarkLogic.
+1. The target is to be able to get something done in hours - i.e. in less than one day after getting access to a customer's relational database, we should be able to copy large amounts of that data into MarkLogic in a sensible XML format that can be used to power a demo. Ideally, this can even be done in minutes (less than an hour).
+1. We don't want to rely on a particular commercial graphical ETL tool that the customer may have no interest in.
+1. We also don't want to require writing a lot of code - e.g. we don't want to be defining Java objects to bind rows to, as that requires a full development environment with an IDE and a lot of effort in crafting those Java objects.
+1. We're not as concerned about fitting the XML into a particular shape - we'll most likely be using something like the slush tool to generate a webapp on top of this data so we can create a demo.
+1. While business logic matters a lot for data migrations, we rarely care about it here - the goal is to quickly get data from the SQL database to MarkLogic.
+1. While we may not have to copy a lot of data from the SQL database, we at least want the ability to scale easily to copy millions of rows in a reasonable amount of time (no worse than hours).
+
+**Data migrations**
+
+1. The main goal is to move/copy potentially a very large amount of data into MarkLogic for the purpose of taking a new system live.
+1. The target schedule is more likely on the order of weeks to months, depending on the size of the customer's database and the amount of analysis and design needed to capture all the requirements for migrating data. 
+1. Testing is extremely important - we want a good story for how to write automated tests against the migration software (experience has shown that regression failures can be particularly frustrating here, as testing and re-testing migrations manually is very tedious and not good for morale).
+1. Writing Java objects to bind rows to is certainly in play here, as the schedule affords plenty of time for crafting Java objects, which can also simplify addressing the business logic required for migrating the data.
+1. It's expected that the generated documents will be added to a variety of collections and have a variety of permissions based on the content of each document - thus, running mlcp once to load all the data from disk is probably not feasible.
+
+### Where Spring Batch comes in
+
 Ideally, Spring Batch can support a program that allows a developer to do the following:
 
 1. Specify a SQL connection string
