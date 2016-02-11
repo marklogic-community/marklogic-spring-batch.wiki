@@ -37,7 +37,9 @@ Spring Batch has the following core concepts:
 
 Existing MarkLogic tools can easily be used within this framework. The Java client and XCC can easily be used in a Writer, and Batch's support for "chunking" items together - i.e. where a reader/processor handle N records, and then the writer gets that chunk of N records - maps nicely to the client API's support for a DocumentWriteSet. An as mentioned above, a job could have 2 steps, where the 1st step reads from a database and writes to disk, and the 2nd step could then use mlcp to load everything in. 
 
-For addressing the 2 use cases above, ideally, Spring Batch can support a program that allows a developer to do the following:
+### Supporting the POC use case
+
+Ideally, Spring Batch can support a program that allows a developer to do the following:
 
 1. Specify a SQL connection string
 1. Specify a MarkLogic connection string
@@ -50,7 +52,12 @@ A simple concrete scenario:
 1. A SQL query would be "select * from users left join addresses on users.id=addresses.userId order by users.id"
 1. Running the program would create N documents in ML - one for each user - with all the columns from the addresses table tossed into one or more <address> elements on each user document
 
-### Implementation challenges
+### Supporting the migration use case
+
+Spring Batch provides a very good framework for a long-running batch job with lots of business logic in it. I think we can simplify these efforts by using some of the components that we can add for supporting the POC use case - such as an ItemWriter that uses the Java client - but the support for quickly getting SQL data out will most likely not be of use. I'm more interested in a message to consultants of, "If you need to do a big data migration, you can avoid writing a lot of plumbing by using a combo of Spring Batch and the Java Client API and mlcp". 
+
+
+### POC implementation challenges
 
 1. Not all JDBC drivers (Oracle, namely) support the getTableName method on a JDBC ResultSet. This makes it difficult for generic code to determine what table each column is from, which assists with determining how to group columns together into a nested element. 
 1. Labels can be used in a SQL query, as I think all JDBC drivers support getColumnName and getColumnLabel, but calling out every column with a label is tedious in a SQL query (though I can imagine times when that's exactly what a developer wants to do, as she doesn't want to grab all the columns, and thus must call them all out). 
