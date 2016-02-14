@@ -55,3 +55,74 @@ A simple concrete scenario:
 ### Supporting the migration use case
 
 Spring Batch provides a very good framework for a long-running batch job with lots of business logic in it. I think we can simplify these efforts by using some of the components that we can add for supporting the POC use case - such as an ItemWriter that uses the Java client - but the support for quickly getting SQL data out will most likely not be of use. I'm more interested in a message to consultants of, "If you need to do a big data migration, you can avoid writing a lot of plumbing by using a combo of Spring Batch and the Java Client API and mlcp". 
+
+### POC Example
+
+Here's an example that I have working in Java code, but I'm going to write it up the way I'd like to see it work via a Gradle plugin, which achieves the "no coding" goal (writing a Gradle file is just configuration, right?). 
+
+This is based on the Sakila dataset from MySQL - https://dev.mysql.com/doc/sakila/en/sakila-structure.html
+
+Gradle file (note that the SQL/ML connection details could be packaged up into fewer properties if so desired):
+
+    plugins { id "com.marklogic:data-migrator" version "0.1" }
+    
+    task migrateFilms(type: com.marklogic.datamigration.MigrateTask) {
+      sqlConnection = "jdbc:mysql://localhost:3306/sakila"
+      sqlDriver = "com.mysql.jdbc.Driver"
+      sqlUsername = "root"
+      sqlPassword = "admin"
+      mlHost = "localhost"
+      mlPort = 8000
+      mlUsername = "admin"
+      mlPassword = "admin"
+      // The interesting stuff is next
+      sqlQuery = 'SELECT film.*, film_text.description as filmText, category.name as category, actor.actor_id as "actor/id", actor.first_name as "actor/firstName", actor.last_name as "actor/lastName" FROM film LEFT JOIN film_category on film.film_id = film_category.film_id LEFT JOIN category on film_category.category_id = category.category_id LEFT JOIN film_actor on film.film_id = film_actor.film_id LEFT JOIN actor on film_actor.actor_id = actor.actor_id LEFT JOIN film_text on film.film_id = film_text.film_id'
+      rootElementName = "film"
+      mlCollections = ["film", "some-other-workspace"]
+      mlPermissions = "my-reader,read,my-updater,update"
+    }
+
+Then the user would run "gradle migrateFilms", which will create 1000 film documents (there are 1000 films in the Sakila dataset) in about 7.2 seconds (based on my laptop testing), where each document looks like this:
+
+    <film>
+      <film_id>591</film_id>
+      <title>MONSOON CAUSE</title>
+      <description>A Astounding Tale of a Crocodile And a Car who must Outrace a Squirrel in A U-Boat</description>
+      <release_year>2006-01-01</release_year>
+      <language_id>1</language_id>
+      <rental_duration>6</rental_duration>
+      <rental_rate>4.99</rental_rate>
+      <length>182</length>
+      <replacement_cost>20.99</replacement_cost>
+      <rating>PG</rating>
+      <special_features>Commentaries,Behind the Scenes</special_features>
+      <last_update>2006-02-15 05:03:42.0</last_update>
+      <filmText>A Astounding Tale of a Crocodile And a Car who must Outrace a Squirrel in A U-Boat</filmText>
+      <category>Games</category>
+      <actor>
+        <id>44</id>
+        <firstName>NICK</firstName>
+        <lastName>STALLONE</lastName>
+      </actor>
+      <actor>
+        <id>50</id>
+        <firstName>NATALIE</firstName>
+        <lastName>HOPKINS</lastName>
+      </actor>
+      <actor>
+        <id>85</id>
+        <firstName>MINNIE</firstName>
+        <lastName>ZELLWEGER</lastName>
+      </actor>
+      <actor>
+        <id>146</id>
+        <firstName>ALBERT</firstName>
+        <lastName>JOHANSSON</lastName>
+      </actor>
+      <actor>
+        <id>175</id>
+        <firstName>WILLIAM</firstName>
+        <lastName>HACKMAN</lastName>
+      </actor>
+    </film>
+
