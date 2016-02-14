@@ -11,8 +11,8 @@ Characteristics of these use cases:
 1. We also want to show how easily we can ETL data from a SQL database into MarkLogic.
 1. The target is to be able to get something done in hours - i.e. in less than one day after getting access to a customer's relational database, we should be able to copy large amounts of that data into MarkLogic in a sensible XML format that can be used to power a demo. Ideally, this can even be done in minutes (less than an hour).
 1. We don't want to rely on a particular commercial graphical ETL tool that the customer may have no interest in.
-1. We also don't want to require writing a lot of code - e.g. we don't want to be defining Java objects to bind rows to, as that requires a full development environment with an IDE and a lot of effort in crafting those Java objects.
-1. We're not as concerned about fitting the XML into a particular shape - we'll most likely be using something like the slush tool to generate a webapp on top of this data so we can create a demo.
+1. We also don't want to require writing a lot of code - e.g. we don't want to be defining Java objects to bind rows to, as that requires a full development environment with an IDE and a lot of effort in crafting those Java objects. Even writing JDBC code should be outside the bounds of this use case. 
+1. We're not as concerned about fitting the XML into a particular shape - we'll most likely be using something like the slush tool to generate a webapp on top of this data so we can create a demo. But we do want to be able to at least join rows from tables together into a single document. 
 1. While business logic matters a lot for data migrations, we rarely care about it here - the goal is to quickly get data from the SQL database to MarkLogic.
 1. While we may not have to copy a lot of data from the SQL database, we at least want the ability to scale easily to copy millions of rows in a reasonable amount of time (no worse than hours).
 
