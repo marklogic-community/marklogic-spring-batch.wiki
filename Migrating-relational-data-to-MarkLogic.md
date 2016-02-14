@@ -75,7 +75,7 @@ Gradle file (note that the SQL/ML connection details could be packaged up into f
       mlPort = 8000
       mlUsername = "admin"
       mlPassword = "admin"
-      // The interesting stuff is next
+      // The interesting stuff is next - note how a forward slash in a column label is used to create nested XML
       sqlQuery = 'SELECT film.*, film_text.description as filmText, category.name as category, 
         actor.actor_id as "actor/id", actor.first_name as "actor/firstName", actor.last_name as "actor/lastName" 
         FROM film 
