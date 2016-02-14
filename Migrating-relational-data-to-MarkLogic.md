@@ -60,7 +60,14 @@ Spring Batch provides a very good framework for a long-running batch job with lo
 
 Here's an example that I have working in Java code, but I'm going to write it up the way I'd like to see it work via a Gradle plugin, which achieves the "no coding" goal (writing a Gradle file is just configuration, right?). 
 
-This is based on the Sakila dataset from MySQL - https://dev.mysql.com/doc/sakila/en/sakila-structure.html
+This is based on the Sakila dataset from MySQL - https://dev.mysql.com/doc/sakila/en/sakila-structure.html . 
+
+Here's what it's using under the hood:
+
+1. Spring Batch for managing the job.
+1. Spring Batch + Spring JDBC for reading rows from a database and mapping them to a generic data structure (Map<String, Object>, which means no POJO is required).
+1. The MarkLogic Java Client API for stuffing documents into MarkLogic (the DocumentWriteSet feature meshes very nicely with Spring Batch's concept of "chunking").
+1. Some custom Java code that knows how to nest maps when a "/" is detected in a column label; that knows how to merge Map<String,Object> structures together when multiple rows exist for the same object ID; and that has a sensible way of serializing a Map<String,Object> structure to XML (using the Java STaX library). Very little of this code depends on Spring Batch - it's all dependent on the Map<String,Object> generic data structure though. 
 
 Gradle file (note that the SQL/ML connection details could be packaged up into fewer properties if so desired):
 
