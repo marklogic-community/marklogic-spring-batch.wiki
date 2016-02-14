@@ -76,7 +76,15 @@ Gradle file (note that the SQL/ML connection details could be packaged up into f
       mlUsername = "admin"
       mlPassword = "admin"
       // The interesting stuff is next
-      sqlQuery = 'SELECT film.*, film_text.description as filmText, category.name as category, actor.actor_id as "actor/id", actor.first_name as "actor/firstName", actor.last_name as "actor/lastName" FROM film LEFT JOIN film_category on film.film_id = film_category.film_id LEFT JOIN category on film_category.category_id = category.category_id LEFT JOIN film_actor on film.film_id = film_actor.film_id LEFT JOIN actor on film_actor.actor_id = actor.actor_id LEFT JOIN film_text on film.film_id = film_text.film_id'
+      sqlQuery = 'SELECT film.*, film_text.description as filmText, category.name as category, 
+        actor.actor_id as "actor/id", actor.first_name as "actor/firstName", actor.last_name as "actor/lastName" 
+        FROM film 
+        LEFT JOIN film_category on film.film_id = film_category.film_id 
+        LEFT JOIN category on film_category.category_id = category.category_id 
+        LEFT JOIN film_actor on film.film_id = film_actor.film_id 
+        LEFT JOIN actor on film_actor.actor_id = actor.actor_id 
+        LEFT JOIN film_text on film.film_id = film_text.film_id
+      '
       rootElementName = "film"
       mlCollections = ["film", "some-other-workspace"]
       mlPermissions = "my-reader,read,my-updater,update"
