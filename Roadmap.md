@@ -34,12 +34,12 @@ Each batch processing use case will have at least one integration test to demons
 ## Transform 
 1. CORB Use Case
 
-## Export 
+## [Export](https://github.com/sastafford/marklogic-spring-batch/milestones/Export%20data%20from%20MarkLogic%20database)
 1. Export documents to file system
 1. Export documents to an archive file
 1. Transform content during export
 
-# MarkLogic Spring Batch Application 
+# [Execute MarkLogic Spring Batch Application](https://github.com/sastafford/marklogic-spring-batch/milestones/Execute%20MarkLogic%20Spring%20Batch%20Job)
 1. Sample Application
 1. Gradle ML Spring Batch Plugin
 1. Scheduler
