@@ -1,7 +1,5 @@
 # Vision
 
-# Vision
-
 Enterprise organizations spend enormous efforts to process, share, and retain their data.  One of the largest costs of managing data are the development, monitoring, and maintenance of batch processing programs.  Batch processing is the execution of one or more programs that takes a set of data files as input, processes the data, and produces a set of output data files without little to no human intervention.  Batch processing examples include extract, transform, load (ETL) processes, sending data sets to a data warehouse or BI reporting tool, or exporting data to another customer.  The challenges of batch processing can be deceptive even though the it may seem simple initially.  Unfortunately, many developers write code to perform only the functions required of the batch process and do not consider how it should work.  Consider the following requirements.    
 
 * What happens when you have 8 hours to execute a batch process that takes 16 hours?    
