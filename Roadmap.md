@@ -15,11 +15,11 @@ The MarkLogic Batch Admin Application (Batch Admin) is a standalone application 
 
 Each batch processing use case will have at least one integration test to demonstrate capability and should be used as a code example.  The ItemReader, ItemProcessor, and ItemWriter should also have Javadocs included.  
 
-## Ingest from a relational database
+## [Ingest from a relational database](https://github.com/sastafford/marklogic-spring-batch/milestones/Ingest%20from%20a%20Relational%20Database)
 1. One to many relationship
 1. Many to Many relationship
 
-## Import from File System
+## [Import from File System](https://github.com/sastafford/marklogic-spring-batch/milestones/Ingest%20XML/JSON%20from%20filesystem)
 1. Load data from CSV (Geonames)
 1. Load data from individual XML documents
 1. Load data from individual JSON documents
@@ -29,8 +29,6 @@ Each batch processing use case will have at least one integration test to demons
 1. Load text files with NLP (Apache NLP)
 1. Split large XML documents into multiple documents
 1. Load data from line-delimited JSON files
-
-## Ingest Triples
 1. Load triple (turtle) data (use Apache Jena/Seasme)
 
 ## Transform 
