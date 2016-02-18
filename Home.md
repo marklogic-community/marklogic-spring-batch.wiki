@@ -32,4 +32,5 @@ The vision of the MarkLogic Spring Batch (MSB) project is to be the best batch p
 ./gradlew test
 ````
 
-1. If all tests passed, then you are setup and ready to go!  The test report can be reviewed at build/reports/tests/index.html for full test report.  If you get failures please contact @sastafford.  
+1. If all tests passed, then you are setup and ready to go!  The test report can be reviewed at build/reports/tests/index.html for full test report.  If you get failures please contact @sastafford. 
+
