@@ -11,15 +11,19 @@ Enterprise organizations spend enormous efforts to manage their data.  One of th
 
 To address this common plumbing needed for every batch processing job, the [Spring Batch](http://docs.spring.io/spring-batch/trunk/reference/html/) project was started.   The goals of Spring Batch include concurrent batch processing, the ability to restart after failure, partial processing (skipping data), and reuse of common batch processing components.  These are common issues when running a batch processing job when managing your data with MarkLogic.  Once it was realized that this Java based batch processing framework, [Spring Batch](http://projects.spring.io/spring-batch/) could be paired up with the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java) the MarkLogic Spring Batch (MSB) project was born.  
 
-The vision of the MarkLogic Spring Batch (MSB) project is to be the best batch processing solution for the MarkLogic platform.  
+**The vision of the MarkLogic Spring Batch (MSB) project is to be the BEST batch processing solution for the MarkLogic platform.** 
 
 # Goals 
-* To provide a reliable, robust, and high performing framework to execute batch processing on the MarkLogic Platform 
-* To educate developers how to optimally use the Spring Batch framework with MarkLogic
-* To provide reusable software components that can be assembled to quickly shorten the time it takes to build a batch processing job
+* To develop a batch processing solution that is reliable, robust, and high performing.   
+* To educate developers on the optimal methodology to execute batch processing jobs with MarkLogic
+* To reduce the amount of time it takes to build batch processing jobs in MarkLogic
 
 # Objectives
-* To persist the Job execution metadata in MarkLogic
+* Reduce the time it takes to run an Extract, Transform, Load batch job from a relational database
+* Reduce the time it takes to ETL data from the filesystem
+* Reduce the time it takes to export data from MarkLogic
+* Persist the Job execution metadata to a MarkLogic database
+* Provide reusable software components that can be assembled to quickly shorten the time it takes to build a custom batch processing job
 
 # Strategies
 * To educate developers of using MarkLogic Spring Batch through the use of integration and unit tests
