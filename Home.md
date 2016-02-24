@@ -1,4 +1,4 @@
-# Vision
+# Vision Statement
 
 Enterprise organizations spend enormous efforts to manage their data.  One of the largest costs of managing data is the development and maintenance of batch processing programs.  Batch processing is the execution of one or more programs that takes a set of data files as input, processes the data, and produces output data files with minimized human intervention.  Batch processing examples include extract, transform, load (ETL) processes, processing monthly statements at banks, enriching existing data with a third party tool, or exporting data into a format needed for another customer.  The challenges of batch processing can be deceptive even though the it may seem simple initially.  Sometimes developers write code to perform only the business functions required of the batch process and do not consider how it _should_ work.  Consider the following non-functional requirements when judging how a batch process should work.    
 
@@ -11,6 +11,21 @@ Enterprise organizations spend enormous efforts to manage their data.  One of th
 
 To address this common plumbing needed for every batch processing job, the [Spring Batch](http://docs.spring.io/spring-batch/trunk/reference/html/) project was started.   The goals of Spring Batch include concurrent batch processing, the ability to restart after failure, partial processing (skipping data), and reuse of common batch processing components.  These are common issues when running a batch processing job when managing your data with MarkLogic.  Once it was realized that this Java based batch processing framework, [Spring Batch](http://projects.spring.io/spring-batch/) could be paired up with the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java) the MarkLogic Spring Batch (MSB) project was born.  
 
-The vision of the MarkLogic Spring Batch (MSB) project is to be the best batch processing solution for the MarkLogic platform.  The goals for this project is to provide a starter kit that provides code examples, integration and unit tests, and reusable code that will provide inspiration and guidance for most batch job types.  
+The vision of the MarkLogic Spring Batch (MSB) project is to be the best batch processing solution for the MarkLogic platform.  
+
+# Goals 
+* To provide a reliable, robust, and high performing framework to execute batch processing on the MarkLogic Platform 
+* To educate developers how to optimally use the Spring Batch framework with MarkLogic
+* To provide reusable software components that can be assembled to quickly shorten the time it takes to build a batch processing job
+
+# Objectives
+* To persist the Job execution metadata in MarkLogic
+
+# Strategies
+* To educate developers of using MarkLogic Spring Batch through the use of integration and unit tests
+
+
+
+The goals for this project is to provide a starter kit that provides code examples, integration and unit tests, and reusable code that will provide inspiration and guidance for most batch job types.  
 
 
