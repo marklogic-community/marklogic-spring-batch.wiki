@@ -15,18 +15,19 @@ To address this common plumbing needed for every batch processing job, the [Spri
 
 # Goals 
 * To develop a batch processing solution that is reliable, robust, and high performing.   
-* To educate developers on the optimal methodology to execute batch processing jobs with MarkLogic
 * To reduce the amount of time it takes to build batch processing jobs in MarkLogic
 
 # Objectives
 * Reduce the time it takes to run an Extract, Transform, Load batch job from a relational database
 * Reduce the time it takes to ETL data from the filesystem
 * Reduce the time it takes to export data from MarkLogic
+* Educate developers on the best practices to execute batch processing jobs with MarkLogic
 * Persist the Job execution metadata to a MarkLogic database
 * Provide reusable software components that can be assembled to quickly shorten the time it takes to build a custom batch processing job
 
 # Strategies
 * To educate developers of using MarkLogic Spring Batch through the use of integration and unit tests
+* To promote the Java surface area of MarkLogic to help encourage development on the MarkLogic platform. 
 
 
 
