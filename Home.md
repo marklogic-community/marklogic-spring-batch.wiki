@@ -14,7 +14,7 @@ To address this common plumbing needed for every batch processing job, the [Spri
 **The vision of the MarkLogic Spring Batch (MSB) project is to be the BEST batch processing solution for the MarkLogic platform.** 
 
 # Goals 
-* To develop a batch processing solution that is reliable, robust, and high performing.   
+* To develop a batch processing solution that is reliable, robust, and high performing
 * To reduce the amount of time it takes to build batch processing jobs in MarkLogic
 
 # Objectives
@@ -24,13 +24,8 @@ To address this common plumbing needed for every batch processing job, the [Spri
 * Educate developers on the best practices to execute batch processing jobs with MarkLogic
 * Persist the Job execution metadata to a MarkLogic database
 * Provide reusable software components that can be assembled to quickly shorten the time it takes to build a custom batch processing job
+* Show how batch processing jobs can easily scale out to achieve maximum performance
 
 # Strategies
-* To educate developers of using MarkLogic Spring Batch through the use of integration and unit tests
-* To promote the Java surface area of MarkLogic to help encourage development on the MarkLogic platform. 
-
-
-
-The goals for this project is to provide a starter kit that provides code examples, integration and unit tests, and reusable code that will provide inspiration and guidance for most batch job types.  
-
-
+* To educate developers using MarkLogic Spring Batch through the use of integration and unit tests
+* To promote the Java surface area of MarkLogic to help encourage development on the MarkLogic platform 
