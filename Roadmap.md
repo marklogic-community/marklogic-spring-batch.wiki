@@ -31,6 +31,8 @@ Each batch processing use case will have at least one integration test to demons
 1. Load data from line-delimited JSON files
 1. Load triple (turtle) data (use Apache Jena/Seasme)
 
+## Enrich documents against a taxonomy
+
 ## Transform 
 1. CORB Use Case
 
