@@ -11,20 +11,19 @@ Enterprise organizations spend enormous efforts to manage their data.  One of th
 
 To address this common plumbing needed for every batch processing job, the [Spring Batch](http://docs.spring.io/spring-batch/trunk/reference/html/) project was started.   The goals of Spring Batch include concurrent batch processing, the ability to restart after failure, partial processing (skipping data), and reuse of common batch processing components.  These are common issues when running a batch processing job when managing your data with MarkLogic.  Once it was realized that this Java based batch processing framework, [Spring Batch](http://projects.spring.io/spring-batch/) could be paired up with the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java) the MarkLogic Spring Batch (MSB) project was born.  
 
-**The vision of the MarkLogic Spring Batch (MSB) project is to be the BEST batch processing solution for the MarkLogic platform.** 
+**The vision of the MarkLogic Spring Batch (MSB) project is to be the BEST solution for building batch processing jobs for the MarkLogic platform.** 
 
 # Goals 
-* To develop a batch processing solution that is reliable, robust, and high performing
-* To reduce the amount of time it takes to build batch processing jobs in MarkLogic
+* Develop batch processing solutions that are reliable, robust, and high performing
+* Reduce the amount of time it takes to build batch processing jobs with MarkLogic
+* Simplify batch processing of data into, within, and out of MarkLogic
 
 # Objectives
-* Reduce the time it takes to run an Extract, Transform, Load batch job from a relational database
-* Reduce the time it takes to ETL data from the filesystem
-* Reduce the time it takes to export data from MarkLogic
-* Educate developers on the best practices to execute batch processing jobs with MarkLogic
-* Persist the Job execution metadata to a MarkLogic database
-* Provide reusable software components that can be assembled to quickly shorten the time it takes to build a custom batch processing job
-* Show how batch processing jobs can easily scale out to achieve maximum performance
+1. Provide supplemental Java classes to the Spring Batch code base that are common across batch processing jobs written for MarkLogic
+2. Provide the ability to persist metadata of jobs in MarkLogic removing the need for a relational database
+3. Educate developers on the best practices to execute batch processing jobs with MarkLogic
+4. Provide a library of out of the box batch processing jobs that can be used, extended, or as a baseline for a larger batch processing job
+5. Show how batch processing jobs can easily scale out to achieve maximum performance
 
 # Strategies
 * To educate developers using MarkLogic Spring Batch through the use of integration and unit tests
