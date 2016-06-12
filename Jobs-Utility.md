@@ -17,23 +17,32 @@ Each job will have the standard set of parameters and any additional parameters 
 
 ## DeleteDocuments 
 
+JOBCONFIG = com.marklogic.spring.batch.job.DeleteDocumentsConfig.class
+
 |OPTION| DESCRIPTION|
 |---|---|
-|JOBCONFIG|com.marklogic.spring.batch.job.DeleteDocumentsConfig.class|
 |collections|a comma separated list of collections to delete from the database|
 
 ## CORB
 
+JOBCONFIG = com.marklogic.spring.batch.job.CorbConfig.class
+
 |OPTION| DESCRIPTION|
 |---|---|
-|JOBCONFIG|com.marklogic.spring.batch.job.CorbConfig.class|
+|urisModule||
+|transformModule||
 
 ## LoadXmlDocumentsFromDirectory
+JOBCONFIG = com.marklogic.spring.batch.job.LoadXmlDocumentsFromDirectoryConfig.class
+
 |OPTION| DESCRIPTION|
 |---|---|
-|JOBCONFIG|com.marklogic.spring.batch.job.LoadXmlDocumentsFromDirectoryConfig.class|
+|input_file_path||
 
 ## LoadJsonDocumentsFromDirectory
+JOBCONFIG = com.marklogic.spring.batch.job.LoadJsonDocumentsFromDirectoryConfig.class
+
 |OPTION| DESCRIPTION|
 |---|---|
-|JOBCONFIG|com.marklogic.spring.batch.job.LoadJsonDocumentsFromDirectoryConfig.class|
+|input_file_path||
+
