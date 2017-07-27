@@ -63,9 +63,9 @@ When you build your batch programming program, gradle will import these jars tha
 
 The main code file for a Spring Batch program is the _Job Configuration_  (JobConfig) class.  This wires up the necessary piece parts of your job.  If you are not familiar with Spring Batch, please read the [domain language of Spring Batch] to become familiar with the piece parts of a batch processing job.  In our Getting Started batch processing job, we will have a single step job with an ItemReader, ItemProcessor, and ItemWriter.  
 
-In this guide, we are going to copy an existing JobConfig class and use that for a starting point.  Please copy [YourJobConfig](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/samples/src/main/java/com/marklogic/spring/batch/samples/YourJobConfig.java) file and paste under the src/main/java directory.  Remove line #1, the package declaration, from this file since this file exists in the root package.  
+In this guide, we are going to copy an existing JobConfig class and use that for a starting point.  Please copy [YourJobConfig](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/com/marklogic/spring/batch/samples/YourJobConfig.java) file and paste under the src/main/java directory.  Remove line #1, the package declaration, from this file since this file exists in the root package.  
 
-Before we go any further, let's highlight some code parts.  
+Before we go any further, let's highlight some lines of code.  
 
 ```java
 @EnableBatchProcessing
@@ -78,7 +78,7 @@ The Import annotation brings in the [MarkLogicBatchConfiguration](https://raw.gi
 
 ## Create job.properties
 
-Copy this [job.properties|https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties] file and save under your project root folder.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
+Copy this [job.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties) file and save under your project root folder.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
 
 ## Test
 
@@ -90,9 +90,13 @@ Assumption is the target and MarkLogicJobRepository are being hosted on the same
 
 ## Install 
 
+To create the actual program, we are leveraging the [Gradle Application plugin](https://docs.gradle.org/4.0/userguide/application_plugin.html).  The following command will install the batch processing program under the build folder.  
+
     gradle installDist
 
 ## Execute
+
+This command will execute the YourJob program.  It will write a single XML file to your database.  
 
     build\install\sb-sample\bin\sb-sample.bat --job_path YourJobConfig --job_id job --output_collections test
 
