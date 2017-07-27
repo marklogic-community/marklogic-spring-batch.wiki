@@ -100,3 +100,8 @@ This command will execute the YourJob program.  It will write a single XML file 
 
     build\install\sb-sample\bin\sb-sample.bat --job_path YourJobConfig --job_id job --output_collections test
 
+Refer to [CommandLineJobRunner](CommandLineJobRunner) for help with command line options. 
+
+### Help  
+
+    build\install\sb-sample\bin\sb-sample.bat --help
