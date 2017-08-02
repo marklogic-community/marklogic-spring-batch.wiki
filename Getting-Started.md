@@ -90,7 +90,11 @@ Assumption is the target and MarkLogicJobRepository are being hosted on the same
 
 ## Install 
 
-To create the actual program, we are leveraging the [Gradle Application plugin](https://docs.gradle.org/4.0/userguide/application_plugin.html).  The following command will install the batch processing program under the build folder.  
+To create the actual program, we are leveraging the [Gradle Application plugin](https://docs.gradle.org/4.0/userguide/application_plugin.html) that exists in your build.gradle file.  But before we generate an actual executable program, we must specify the main class.  Open your build.gradle file and find the line that sets the _mainClassName_ property and set to the following. 
+
+    mainClassName = 'com.marklogic.spring.batch.core.launch.support.CommandLineJobRunner'  
+
+Now that the mainClass is set then the following command will install the batch processing program under the build folder.  
 
     gradle installDist
 
