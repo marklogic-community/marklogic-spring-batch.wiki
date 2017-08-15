@@ -6,8 +6,9 @@ The goal of this tutorial is to demonstrate how to build a batch processing prog
 4. [[Create Job configuration class|Getting-started#create-job-configuration-class]]
 5. [[Create Job properties|Getting-started#create-job-properties]]
 6. [[Test|Getting-started#test]]
-7. [[Execute|Getting-Started#execute]]
-8. [[Install|Getting-Started#install]]
+7. [[Execute|Getting-started#execute]]
+8. [[Install|Getting-started#install]]
+9. [[Help|Getting-started#help]]
 
 
 ## Install Software
@@ -120,5 +121,9 @@ This command will execute the YourJob program.  It will write a single XML file 
     build\install\sb-sample\bin\sb-sample.bat --job_path YourJobConfig --job_id job --output_collections test
 
 ### Help  
+
+Please read the Spring Batch [Samples](Samples) page for additional Spring Batch jobs.
+
+To access the help dialog from the CommandLineJobRunner
 
     build\install\sb-sample\bin\sb-sample.bat --help
