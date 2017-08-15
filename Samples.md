@@ -16,5 +16,7 @@ Uses Apache Tika to filter text out from binary files and store into MarkLogic.
 
 Example of migrating data from a relational database to the MarkLogic Data Hub
 
+# [EntityEnrichmentJob](https://github.com/sastafford/idaho/blob/master/src/main/java/com/marklogic/idaho/EntityEnrichmentJob.java)
 
+Use Apache Natural Language Processing to enrich documents
 
