@@ -1,5 +1,3 @@
-# Getting Started
-
 The goal of this tutorial is to demonstrate how to build a batch processing program for MarkLogic using Spring Batch.  It is assumed that the reader is familiar with the terminology of Spring Batch and Gradle and has an Internet connection to download required dependencies.  
 
 1. [[Install Software|Getting-started#install-software]]
