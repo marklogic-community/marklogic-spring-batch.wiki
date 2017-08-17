@@ -32,7 +32,7 @@ Let's start by initializing our project via Gradle.
 
     gradle init --type java-application    
 
-Th init gradle command will create a few artifacts that will serve as a starting point.  
+The init gradle command will create a few artifacts that will serve as a starting point.  
 
  - build.gradle
  - settings.gradle
