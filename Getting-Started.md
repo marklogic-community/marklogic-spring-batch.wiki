@@ -61,9 +61,9 @@ When you build your batch programming program, gradle will import these jars tha
 
 ## Create Job Configuration Class
 
-The main code file for a Spring Batch program is the _Job Config_ class.  This wires up the necessary piece parts of your job.  For this example, we are going to copy an existing JobConfig class and use that for a starting point.  The Job will generate a random string, wrap it in an XML element and write that to MarkLogic.  
+The main code file for a Spring Batch program is the _Job Config_ class.  This wires up the necessary piece parts of your job.  For this example, we are going to copy an existing JobConfig class and use that for a starting point.  The Job will generate 100 json files and write that to MarkLogic.  
 
-Please copy [YourJobConfig](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/com/marklogic/spring/batch/samples/YourJobConfig.java) file and paste under the src/main/java directory.  Remove line #1, the package declaration, from this file since this file exists in the root package.  
+Please copy the [YourJobConfig](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/YourJobConfig.java) java file and save under the src/main/java directory as _YourJobConfig.java_. 
 
 Before we go any further, let's highlight some lines of code.  
 
@@ -76,7 +76,7 @@ The [EnableBatchProcessing](http://docs.spring.io/spring-batch/apidocs/org/sprin
 
 The Import annotation brings in the [MarkLogicBatchConfiguration](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfiguration.java).  This class is used for several purposes.  First, this file will inject the [MarkLogicBatchConfigurer](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfigurer.java).  This class injects several Spring Batch base classes such as the JobExplorer, JobLauncher, and PlatformTransactionManager.  This class is responsible for injecting the MarkLogicJobRepository, a MarkLogic implementation of the JobRepository.  The second part of the MarkLogicBatchConfiguration that is defined is two MarkLogic DatabaseClient connections, one for the batch database (target/source) and the MarkLogicJobRepository.  These databases can be the same or separate and the connection information is defined in a properties file called job.properties.
 
-Another line of code to higlight is the use of the [MarkLogicItemWriter](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/writer/MarkLogicItemWriter.java).  MarkLogic Spring Batch provides a number of [reusable infrastructure components](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) that can be wired together and save lines of code from being written.  The MarkLogicItemWriter takes a variable number of [DocumentWriteOperation](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) objects and writes to MarkLogic.  If you are running MarkLogic 9, then it utilizes DMSDK to write those documents in a performant way.   
+Another line of code to higlight is the use of the [MarkLogicItemWriter](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/writer/MarkLogicItemWriter.java).  MarkLogic Spring Batch provides a number of [reusable infrastructure components](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) that can be wired together and reused.  The MarkLogicItemWriter takes a variable number of [DocumentWriteOperation](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) objects and writes to MarkLogic.  If you are running MarkLogic 9, the MarkLogicItemWriter utilizes DMSDK to write those documents in a performant way.   
 
     ItemWriter<DocumentWriteOperation> writer = new MarkLogicItemWriter(databaseClient);  
 
@@ -84,13 +84,11 @@ Another line of code to higlight is the use of the [MarkLogicItemWriter](https:/
 
 Copy this [job.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties) file and save under your project root folder.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
 
-## Test
-
-1. Copy [YourJobTest](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/test/java/com/marklogic/spring/batch/samples/YourJobTest.java) to src/test/java
-2. Delete first line (package declaration) from test file.  
-3. gradle test
-
 Assumption is the target and MarkLogicJobRepository are being hosted on the same application server and database.  
+
+## Create log4j properties
+
+Copy [log4j.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/resources/log4j.properties) file to the src/main/resources directory.  
 
 ## Execute
 
@@ -98,12 +96,15 @@ A simple way to execute your Spring Batch program is to add a gradle task that e
 
 Refer to [CommandLineJobRunner](CommandLineJobRunner) for help with command line options.   
 
-     task runYourJob(type: JavaExec) {
-        main = 'com.marklogic.spring.batch.core.launch.support.CommandLineJobRunner'
-        classpath = sourceSets.test.runtimeClasspath
-        args = ["--job_path", "YourJobConfig",
-                "--job_id", "job",
-                "--output_collections", "runYourJob"]
+    task runYourJob(type: JavaExec) {
+         main = 'com.marklogic.spring.batch.core.launch.support.CommandLineJobRunner'
+         classpath = sourceSets.test.runtimeClasspath
+         args = ["--job_path", "YourJobConfig",
+            "--job_id", "yourJob",
+            "--output_collections", "yourJob",
+            "--chunk_size", "50",
+            "--thread_count", "1",
+            "--next"]
      }
 
 ## Install 
@@ -116,14 +117,19 @@ Now that the mainClass is set then the following command will install the batch 
 
     gradle installDist
 
-This command will execute the YourJob program.  It will write a single XML file to your database.  
+This command will execute the YourJob program.  It will write 100 json files to your content database.  
 
-    build\install\sb-sample\bin\sb-sample.bat --job_path YourJobConfig --job_id job --output_collections test
+    build\install\samples\bin\samples.bat --job_path YourJobConfig --job_id yourJob --output_collections test --next
+
+## Test
+
+1. Copy [YourJobTest](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/test/java/YourJobTest.java) to src/test/java
+2. Copy job.properties into src/test/resources
+3. gradle test
 
 ### Help  
 
-Please read the Spring Batch [Samples](Samples) page for additional Spring Batch jobs.
-
 To access the help dialog from the CommandLineJobRunner
 
-    build\install\sb-sample\bin\sb-sample.bat --help
+    samples\build\install\samples\bin\samples.bat --help
+
