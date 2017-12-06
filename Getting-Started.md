@@ -14,7 +14,7 @@ The goal of this tutorial is to demonstrate how to build a batch processing prog
 ## Install Software
  
  + [Java Development Kit 1.8+](http://www.oracle.com/technetwork/java/javase/downloads/index-jsp-138363.html)
- + [Gradle 3+](www.gradle.org)
+ + [Gradle 3+](https://www.gradle.org)
  + [mlJobRepo](https://github.com/marklogic-community/marklogic-spring-batch/releases)
 
 Make sure that both Java and Gradle commands are in your path variable.  Gradle is a requirement for the purposes of this getting started exercise.  It is not a requirement when building a MarkLogic Spring Batch application (but it is highly recommended)
@@ -32,7 +32,7 @@ Let's start by initializing our project via Gradle.
 
     gradle init --type java-application    
 
-Th init gradle command will create a few artifacts that will serve as a starting point.  
+The init gradle command will create a few artifacts that will serve as a starting point.  
 
  - build.gradle
  - settings.gradle
@@ -65,20 +65,35 @@ The main code file for a Spring Batch program is the _Job Config_ class.  This w
 
 Please copy the [YourJobConfig](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/YourJobConfig.java) java file and save under the src/main/java directory as _YourJobConfig.java_. 
 
-Before we go any further, let's highlight some lines of code.  
+Before we go any further, let's highlight some dependency injection.  
 
 ```java
 @EnableBatchProcessing
-@Import(value = {com.marklogic.spring.batch.config.MarkLogicBatchConfiguration.class })
+@Import(value = {
+        com.marklogic.spring.batch.config.MarkLogicBatchConfiguration.class,
+        com.marklogic.spring.batch.config.MarkLogicConfiguration.class})
+@PropertySource("classpath:job.properties")
 ```
 
-The [EnableBatchProcessing](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/configuration/annotation/EnableBatchProcessing.html) annotation enable Spring Batch features and provides a base configuration for setting up batch jobs in an @Configuration class.  This will be needed for every job.  
+ * [EnableBatchProcessing](http://docs.spring.io/spring-batch/apidocs/org/springframework/batch/core/configuration/annotation/EnableBatchProcessing.html) This annotation will inject several Spring Batch objects and implicitly indicates this class a Spring configuration class.    
 
-The Import annotation brings in the [MarkLogicBatchConfiguration](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfiguration.java).  This class is used for several purposes.  First, this file will inject the [MarkLogicBatchConfigurer](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfigurer.java).  This class injects several Spring Batch base classes such as the JobExplorer, JobLauncher, and PlatformTransactionManager.  This class is responsible for injecting the MarkLogicJobRepository, a MarkLogic implementation of the JobRepository.  The second part of the MarkLogicBatchConfiguration that is defined is two MarkLogic DatabaseClient connections, one for the batch database (target/source) and the MarkLogicJobRepository.  These databases can be the same or separate and the connection information is defined in a properties file called job.properties.
+ * [MarkLogicBatchConfiguration](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfiguration.java).  This class has several purposes.  First, this file will inject the [MarkLogicBatchConfigurer](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicBatchConfigurer.java).  This class injects several core Spring Batch base classes including the MarkLogicJobRepository.  This object enables job metadata to be persisted in MarkLogic.  This Spring configuration class will also indicate the property values needed to connect to the MarkLogic Job Repository.  
+ 
+ * [MarkLogicConfiguration](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/java/com/marklogic/spring/batch/config/MarkLogicConfiguration.java).  This configuration class injects DatabaseClientProvider object needed by the job to read or write data from MarkLogic.  
 
-Another line of code to higlight is the use of the [MarkLogicItemWriter](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/writer/MarkLogicItemWriter.java).  MarkLogic Spring Batch provides a number of [reusable infrastructure components](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) that can be wired together and reused.  The MarkLogicItemWriter takes a variable number of [DocumentWriteOperation](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) objects and writes to MarkLogic.  If you are running MarkLogic 9, the MarkLogicItemWriter utilizes DMSDK to write those documents in a performant way.   
+ * [PropertySource](https://docs.spring.io/autorepo/docs/spring/current/javadoc-api/org/springframework/context/annotation/PropertySource.html).  This Spring annotation indicates where to find the property values needed by the job.
+
+You have the option of using other configurations in your job.  
+
+The goal of this project are to provide reusable ItemReaders, ItemProcessors, ItemWriters, and Tasklets to save in code writing.  Let's highlight some of those components here. 
+
+[MarkLogicItemWriter](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/writer/MarkLogicItemWriter.java).  The MarkLogicItemWriter takes a variable number of [DocumentWriteOperation](https://github.com/marklogic-community/marklogic-spring-batch/tree/master/infrastructure/src/main/java/com/marklogic/spring/batch/item) objects and writes to MarkLogic.  If you are running MarkLogic 9, the MarkLogicItemWriter utilizes DMSDK to write those documents in a performant way.  You can also switch to an XCC connection if needed.  
 
     ItemWriter<DocumentWriteOperation> writer = new MarkLogicItemWriter(databaseClient);  
+
+[MarkLogicItemProcessor](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/processor/MarkLogicItemProcessor.java)
+
+Also check out the [AbstractMarkLogicItemProcessor](https://github.com/marklogic-community/marklogic-spring-batch/blob/master/infrastructure/src/main/java/com/marklogic/spring/batch/item/processor/AbstractMarkLogicItemProcessor.java).
 
 ## Create job properties
 
