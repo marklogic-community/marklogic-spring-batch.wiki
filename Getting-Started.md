@@ -97,13 +97,13 @@ Also check out the [AbstractMarkLogicItemProcessor](https://github.com/marklogic
 
 ## Create job properties
 
-Copy this [job.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties) file and save under your project root folder.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
+Copy this [job.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties) file and save under your src/main/resources folder.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
 
 Assumption is the target and MarkLogicJobRepository are being hosted on the same application server and database.  
 
 ## Create log4j properties
 
-Copy [log4j.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/main/resources/log4j.properties) file to the src/main/resources directory.  
+Copy [log4j.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/test/resources/job.properties) file to the src/main/resources directory.  
 
 ## Execute
 
@@ -134,7 +134,7 @@ Now that the mainClass is set then the following command will install the batch 
 
 This command will execute the YourJob program.  It will write 100 json files to your content database.  
 
-    build\install\samples\bin\samples.bat --job_path YourJobConfig --job_id yourJob --output_collections test --next
+    build\install\sb-sample\bin\sb-sample.bat --job_path YourJobConfig --job_id yourJob --output_collections test --next
 
 ## Test
 
