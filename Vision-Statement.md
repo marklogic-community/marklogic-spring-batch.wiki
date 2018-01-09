@@ -1,6 +1,8 @@
 # Vision Statement
 
-Enterprise organizations spend enormous efforts to manage their data.  One of the largest costs of managing data is the development and maintenance of batch processing programs.  Batch processing is the execution of one or more programs that takes a set of data files as input, processes the data, and produces output data files with minimized human intervention.  Batch processing examples include extract, transform, load (ETL) processes, processing monthly statements at banks, enriching existing data with a third party tool, or exporting data into a format needed for another customer.  The challenges of batch processing can be deceptive even though the it may seem simple initially.  Sometimes developers write code to perform only the business functions required of the batch process and do not consider how it _should_ work.  Consider the following non-functional requirements when judging how a batch process should work.    
+Enterprise organizations spend enormous efforts to manage their data.  One of the largest costs of managing data is the development and maintenance of batch processing programs.  Batch processing is the execution of one or more programs that takes a set of data files as input, processes the data, and produces output data files with minimized human intervention.  Batch processing examples include extract, transform, load (ETL) processes, processing monthly statements at banks, enriching existing data with a third party tool, or exporting data into a format needed for another customer.  
+
+Many developers write these batch processing programs as standalone programs with the sole intent of satisfying business requirements and less thought towards reuse and extensibility.  When a new batch processing program needs to be written, another stovepiped program typically is written and maintained.  Consider the following common, non-functional requirements when judging how a batch process should work.    
 
 * What happens when you have 8 hours to execute a batch process that takes 16 hours?    
 * Do you have the capability to restart a batch process from a certain failure point? 
@@ -9,9 +11,11 @@ Enterprise organizations spend enormous efforts to manage their data.  One of th
 * How much time does it take your team to create a new batch process?  
 * Did the batch processing function finish or fail?  
 
-To address this common plumbing needed for every batch processing job, the [Spring Batch](http://docs.spring.io/spring-batch/trunk/reference/html/) project was started.   The goals of Spring Batch include concurrent batch processing, the ability to restart after failure, partial processing (skipping data), and reuse of common batch processing components.  These are common issues when running a batch processing job when managing your data with MarkLogic.  Once it was realized that this Java based batch processing framework, [Spring Batch](http://projects.spring.io/spring-batch/) could be paired up with the [MarkLogic Java Client API](http://docs.marklogic.com/guide/java) the MarkLogic Spring Batch (MSB) project was born.  
+To address this common plumbing needed for every batch processing job, the [Spring Batch](http://docs.spring.io/spring-batch/trunk/reference/html/) project was started.   The goals of Spring Batch include concurrent batch processing, the ability to restart after failure, partial processing (skipping data), and reuse of common batch processing components.  These issues need to be considered when running a batch processing job using  data stored in MarkLogic.  
 
-**The vision of the MarkLogic Spring Batch (MSB) project is to be the BEST solution for building batch processing jobs for the MarkLogic platform.** 
+The MarkLogic Spring Batch project is intended to extend the [Spring Batch](http://projects.spring.io/spring-batch/) to make it easier to write batch processing applications using Spring Batch.    
+
+**The vision of the MarkLogic Spring Batch (MSB) project is to reduce the time to develop and maintain batch processing jobs for data stored in MarkLogic.** 
 
 # Goals 
 * Develop batch processing solutions that are reliable, robust, and high performing
