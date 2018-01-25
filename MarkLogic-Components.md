@@ -1,8 +1,6 @@
-[Javadocs](https://sastafford.github.io/marklogic-spring-batch/javadoc/infrastructure/index.html)
-
 # ItemReaders
 
-## MarkLogicItemReader  
+## MarkLogicItemReader - IN WORK
 
 Given a query, the MarkLogicItemReader will return [DocumentRecord](http://docs.marklogic.com/javadoc/client/com/marklogic/client/document/DocumentRecord.html) objects. 
 
@@ -50,4 +48,4 @@ The DocumentUriGenerator generates a URI from a org.jdom2.Document
 
 # Listeners
 
-## SimpleChunkListener
+## SimpleChunkListener - IN WORK
