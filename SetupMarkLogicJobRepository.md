@@ -1,4 +1,4 @@
-## Install
+# Install
 
 Download and unzip [mlJobRepo.zip](https://github.com/marklogic-community/marklogic-spring-batch/releases) to your local drive
 
@@ -6,11 +6,14 @@ Download and unzip [mlJobRepo.zip](https://github.com/marklogic-community/marklo
 
     mlJobRepo --help
 
-## Deploy Example
+## Deploy
 
     mlJobRepo.bat --host localhost --port 8201 --name mlJobRepo --username admin --password admin
 
-## Undeploy Example
+## Undeploy
 
     mlJobRepo.bat --undeploy --host localhost --port 8201 --name mlJobRepo --username admin --password admin
+
+Once the mlJobRepo successfully executes the deploy command, a mlJobRepo appserver, database, and modules database will be created on the target MarkLogic console.  
+
 

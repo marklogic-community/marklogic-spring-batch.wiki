@@ -1,6 +1,6 @@
 # ItemReaders
 
-## MarkLogicItemReader - IN WORK
+## MarkLogicItemReader - IN PROGRESS
 
 Given a query, the MarkLogicItemReader will return [DocumentRecord](http://docs.marklogic.com/javadoc/client/com/marklogic/client/document/DocumentRecord.html) objects. 
 
