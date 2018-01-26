@@ -13,7 +13,7 @@ Spring Batch is a comprehensive batch framework designed to enable the developme
 # How do I get started?
 
  * [Getting Started](Getting-Started) - a tutorial to build a sample program which builds random JSON and loads into MarkLogic. 
- * Read the [Spring Batch Cookbook]() to view some existing programs utilizing SB and MSB. 
+ * Read the [Spring Batch Cookbook](https://github.com/sastafford/spring-batch-cookbook) to view some existing programs utilizing SB and MSB. 
 
 # Benefits
 
@@ -41,4 +41,4 @@ Once setup, then your JobConfig must access the required [Job Properties](JobPro
 
 The [CommandLineJobRunner](CommandLineJobRunner) allows the launching of a job through a command line Java executable instance.
 
-If you wish to launch a job through an alternative method like a HTTP endpoint or some other event, then that is the responsibility of the developer.  
+If you wish to launch a job through an alternative method like a HTTP endpoint or some other trigger, then that is the responsibility of the developer.  
