@@ -10,6 +10,7 @@ The CommandLineJobRunner provides the capability to launch a Job via the command
  - restart: (optional) to restart the last failed execution
  - stop: (optional) to stop a running execution
  - abandon: (optional) to abandon a stopped execution
+ - help: (optional) provide docs on parameters
 
 The job_id parameter corresponds to the name of the Job bean in the JobConfig file.  In this example, job_id would be set to jobName.
 
@@ -46,4 +47,3 @@ To create a gradle task to execute a job, the only requirement is to add a  Java
 Another method is to utilize the [application plugin](https://docs.gradle.org/current/userguide/application_plugin.html).  The Application plugin facilitates creating an executable JVM application. It makes it easy to start the application locally during development, and to package the application as a TAR and/or ZIP including operating system specific start scripts.
 
     mainClassName = "com.marklogic.spring.batch.core.launch.support.CommandLineJobRunner"
-

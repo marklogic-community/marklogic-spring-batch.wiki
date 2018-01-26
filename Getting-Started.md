@@ -1,4 +1,4 @@
-The goal of this tutorial is to create a simple program which generates some random JSON documents and ingests into MarkLogic.  This tutorial will demonstrate how to build this program using Spring Batch and the MarkLogic Spring Batch extensions.   
+The goal of this tutorial is to create a simple program which generates random JSON documents and ingests those documents into MarkLogic.  This tutorial will demonstrate how to build this program using Spring Batch and the MarkLogic Spring Batch extensions.   
 
 ## Prerequisites
  
@@ -14,7 +14,7 @@ Create a project folder and name it 'sb-sample'.  Open a command prompt and chan
     mkdir sb-sample
     cd sb-sample
 
-From PROJECT_ROOT, [initialize the project](https://docs.gradle.org/current/userguide/build_init_plugin.html). 
+From PROJECT_ROOT, initialize the project using the [gradle init plugin](https://docs.gradle.org/current/userguide/build_init_plugin.html). 
 
     gradle init --type java-application    
 
@@ -37,11 +37,41 @@ Next, add the MarkLogic Spring Batch dependencies in your gradle file.  Open bui
 
 The main code for a Spring Batch program is the _JobConfig_ class.  This wires up the necessary piece parts of your job.  For this example, we are going to copy an existing JobConfig class and use that for a starting point.  The Job will generate 100 json files and write that to MarkLogic.  
 
-Please copy the [YourJobConfig](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/YourJobConfig.java) java file and save under the ./src/main/java directory as _YourJobConfig.java_. 
+Please copy the [YourJobConfig.java](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/samples/src/main/java/YourJobConfig.java) file and save under the ./src/main/java directory. 
 
 ## Create job properties
 
-The JobConfig declares that its PropertySource is a file called job.properties in the classpath.  Copy the contents of [job.properties](https://raw.githubusercontent.com/marklogic-community/marklogic-spring-batch/master/core/src/test/resources/job.properties) and save in the src/main/resources folder as job.properties.  Modify the property values for your environment.  It is assumed that you have a target database to write your data.
+The JobConfig declares that its PropertySource is a file on the classpath called job.properties.  Create a file under ./src/main/resources called job.properties and copy the following contents into it.  
+
+```
+marklogic.host=localhost
+marklogic.port=8200
+marklogic.username=admin
+marklogic.password=admin
+```
+
+Modify the property values for your local environment.  
+
+## Create logback.xml properties
+
+[Logback](https://logback.qos.ch/) is used for logging and requires a configuration file.  Create the directory ./src/main/resources and create a file called logback.xml into this directory with the following content.  
+
+```xml
+<configuration>
+
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <!-- encoders are assigned the type
+             ch.qos.logback.classic.encoder.PatternLayoutEncoder by default -->
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
+
+    <root level="info">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+```
 
 ## Execute
 
@@ -58,6 +88,11 @@ To execute your Spring Batch program, a gradle task will be added that executes 
             "--next"]
      }
 
-Now from the command line under PROJECT_ROOT, execute the following command. 
+From the command line under PROJECT_ROOT, execute the following command. 
 
      gradle runYourJob
+
+Check your database referenced from your JobProperties and you should now 100 JSON documents. 
+
+Congratulations on creating a simple Spring Batch program.  
+
