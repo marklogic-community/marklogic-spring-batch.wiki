@@ -1,7 +1,0 @@
-# File
-
-## ItemReaders
-
-### SplitXmlDocumentReader
-
-### EnhancedResourcesItemReader

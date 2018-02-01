@@ -4,6 +4,13 @@ MarkLogic Spring Batch (MSB) is an extension of the [Spring Batch](https://proje
 
 Spring Batch is a comprehensive batch framework designed to enable the development of robust batch applications.  The framework alone is not an Java executable application but provides plenty of standard and configurable components so you are not starting from scratch.
 
+![GitHub version](https://badge.fury.io/gh/marklogic-community%2Fmarklogic-spring-batch.svg)
+
+| Branch | Status |
+| ------------- | ------------- |
+| master | ![master](https://circleci.com/gh/sastafford/marklogic-spring-batch/tree/master.png?circle-token=e1b8b3198d3416fcb535509f2e7d600444ef153e)  |
+| dev  | ![dev](https://circleci.com/gh/sastafford/marklogic-spring-batch/tree/dev.png?circle-token=e1b8b3198d3416fcb535509f2e7d600444ef153e)  |
+
 # Why use Spring Batch and MarkLogic Spring Batch? 
  
 1) Write less code to create custom batch processing jobs using MarkLogic
@@ -42,3 +49,7 @@ Once setup, then your JobConfig must access the required [Job Properties](JobPro
 The [CommandLineJobRunner](CommandLineJobRunner) allows the launching of a job through a command line Java executable instance.
 
 If you wish to launch a job through an alternative method like a HTTP endpoint or some other trigger, then that is the responsibility of the developer.  
+
+# Other Projects
+
+ * [ml-migration-starter](https://github.com/rjrudin/ml-migration-starter) - Starter kit for migrating data from any database into MarkLogic using Spring Batch
